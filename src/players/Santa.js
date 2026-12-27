@@ -84,6 +84,17 @@ export default class Santa extends Phaser.GameObjects.Container {
     release?.();
   }
 
+  getCollisionRects() {
+    return [this.santaSprite, this.reindeerSprite, this.rudolphSprite].map((sprite) => (
+      new Phaser.Geom.Rectangle(
+        this.x + sprite.x - sprite.displayWidth / 2,
+        this.y + sprite.y - sprite.displayHeight,
+        sprite.displayWidth,
+        sprite.displayHeight,
+      )
+    ));
+  }
+
   update(_time, delta) {
     const movingUp = this.keys.up.isDown || this.keys.w.isDown;
     const movingDown = this.keys.down.isDown || this.keys.s.isDown;

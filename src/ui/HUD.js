@@ -58,9 +58,9 @@ export default class HUD {
     };
 
     const scoreLabel = scene.add.text(18, 11, 'SCORE', labelStyle);
-    this.scoreValue = scene.add.text(17, 28, String(score), {
+    this.scoreValue = scene.add.text(17, 48, String(score), {
       ...valueStyle,
-      fontSize: '35px',
+      fontSize: '31px',
       color: '#fff0c0',
     }).setOrigin(0, 0.5);
     const comboLabel = scene.add.text(207, 15, 'COMBO', labelStyle);

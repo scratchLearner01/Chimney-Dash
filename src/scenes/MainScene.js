@@ -30,6 +30,8 @@ import ExtraLifeSystem from '../systems/ExtraLifeSystem.js';
 import ChristmasStarSpawner from '../collectibles/ChristmasStarSpawner.js';
 import StarCollectionSystem from '../systems/StarCollectionSystem.js';
 import HouseSkipTracker from '../systems/HouseSkipTracker.js';
+import BuildingCollisionSystem from '../systems/BuildingCollisionSystem.js';
+import GameOverlay from '../ui/GameOverlay.js';
 import {
   ASSET_BASE_PATH,
   ASSET_FILES,
@@ -58,6 +60,7 @@ export default class MainScene extends Phaser.Scene {
 
   create() {
     this.gameOver = false;
+    this.gameState = 'ready';
     if (!this.game.audioManager) {
       this.game.audioManager = new AudioManager(this, AUDIO_CONFIG);
     }
@@ -108,13 +111,48 @@ export default class MainScene extends Phaser.Scene {
       this.birdSpawner,
       BIRD_CONFIG,
     );
+    this.buildingCollisionSystem = new BuildingCollisionSystem(
+      this,
+      this.santa,
+      this.houseSpawner,
+      { eventName: MISS_CONFIG.gameOverEventName },
+    );
+    this.sceneKeys = this.input.keyboard.addKeys({
+      start: Phaser.Input.Keyboard.KeyCodes.ENTER,
+      space: Phaser.Input.Keyboard.KeyCodes.SPACE,
+      pause: Phaser.Input.Keyboard.KeyCodes.P,
+      escape: Phaser.Input.Keyboard.KeyCodes.ESC,
+    });
+    this.gameOverlay = new GameOverlay(this, {
+      onStart: () => this.startRun(),
+      onResume: () => this.resumeRun(),
+      onRestart: () => this.restartRun(),
+    });
     this.events.once(MISS_CONFIG.gameOverEventName, this.handleGameOver, this);
     this.events.on(SCORING_CONFIG.scoreEventName, this.updateScrollSpeedFromScore, this);
     this.events.on(Phaser.Scenes.Events.POST_UPDATE, this.resolveGiftOutcomes, this);
   }
 
   update(time, delta) {
-    if (this.gameOver) return;
+    if (this.gameState === 'ready') {
+      if (Phaser.Input.Keyboard.JustDown(this.sceneKeys.start)
+        || Phaser.Input.Keyboard.JustDown(this.sceneKeys.space)) this.startRun();
+      else return;
+    } else if (this.gameState === 'paused') {
+      if (Phaser.Input.Keyboard.JustDown(this.sceneKeys.pause)
+        || Phaser.Input.Keyboard.JustDown(this.sceneKeys.escape)) this.resumeRun();
+      else return;
+    } else if (this.gameState === 'game-over') {
+      if (Phaser.Input.Keyboard.JustDown(this.sceneKeys.start)
+        || Phaser.Input.Keyboard.JustDown(this.sceneKeys.space)) this.restartRun();
+      return;
+    } else if (this.gameState !== 'playing') return;
+
+    if (Phaser.Input.Keyboard.JustDown(this.sceneKeys.pause)
+      || Phaser.Input.Keyboard.JustDown(this.sceneKeys.escape)) {
+      this.pauseRun();
+      return;
+    }
     this.environment.update(time, delta);
     this.houseSpawner.update(time, delta, this.environment.scrollSpeed);
     this.houseSkipTracker.update([
@@ -127,10 +165,11 @@ export default class MainScene extends Phaser.Scene {
     this.starCollectionSystem.update();
     this.birdSpawner.update(time, delta);
     this.birdCollisionSystem.check();
+    if (!this.gameOver) this.buildingCollisionSystem.check();
   }
 
   resolveGiftOutcomes(time, delta) {
-    if (this.gameOver) return;
+    if (this.gameState !== 'playing' || this.gameOver) return;
     this.deliveryDetector.update(this.giftLauncher.gifts, this.houseSpawner.houses, time);
     this.rooftopLandingSystem.update(
       this.giftLauncher.gifts,
@@ -146,7 +185,36 @@ export default class MainScene extends Phaser.Scene {
     if (this.gameOver) return;
     this.gameOver = true;
     this.gameOverData = gameOver;
-    this.scene.pause();
+    this.gameState = 'game-over';
+    this.physics.world.pause();
+    this.gameOverlay.showGameOver(this.scoringSystem.score);
+  }
+
+  startRun() {
+    if (this.gameState !== 'ready') return;
+    this.gameState = 'playing';
+    this.gameOverlay.hide();
+    this.physics.world.resume();
+  }
+
+  pauseRun() {
+    if (this.gameState !== 'playing') return;
+    this.gameState = 'paused';
+    this.physics.world.pause();
+    this.gameOverlay.showPause();
+  }
+
+  resumeRun() {
+    if (this.gameState !== 'paused') return;
+    this.gameState = 'playing';
+    this.gameOverlay.hide();
+    this.physics.world.resume();
+  }
+
+  restartRun() {
+    if (this.gameState === 'game-over' || this.gameState === 'paused') {
+      this.scene.restart();
+    }
   }
 
   updateScrollSpeedFromScore(update) {

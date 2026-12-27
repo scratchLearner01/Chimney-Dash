@@ -32,6 +32,7 @@ export default class Chimney extends Phaser.GameObjects.Container {
     openingHeight = 10,
   }) {
     super(scene, x, y);
+    this.chimneyHeight = height;
     createSoftSmokeTextures(scene);
     this.openingWidth = openingWidth;
     this.openingHeight = openingHeight;
@@ -92,6 +93,16 @@ export default class Chimney extends Phaser.GameObjects.Container {
       house.y + this.y + this.deliveryOpening.y,
       this.deliveryOpening.width,
       this.deliveryOpening.height,
+    );
+  }
+
+  getCollisionBounds() {
+    const house = this.parentContainer;
+    return new Phaser.Geom.Rectangle(
+      house.x + this.x - VISIBLE_BODY_WIDTH / 2,
+      house.y + this.y - this.chimneyHeight - 5,
+      VISIBLE_BODY_WIDTH,
+      this.chimneyHeight + 5,
     );
   }
 }

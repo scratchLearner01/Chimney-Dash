@@ -115,6 +115,16 @@ export default class House extends Phaser.GameObjects.Container {
     return this.y - this.houseHeight + ROOF_BASE_OFFSET - SNOW_SURFACE_OFFSET;
   }
 
+  getBuildingBounds() {
+    const top = this.getRoofSurfaceY(this.x, this.x);
+    return new Phaser.Geom.Rectangle(
+      this.x - ROOF_OVERHANG,
+      top,
+      this.houseWidth + ROOF_OVERHANG * 2,
+      this.y - top,
+    );
+  }
+
   updatePosition(distance, time) {
     this.previousX = this.x;
     this.x -= distance;
