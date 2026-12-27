@@ -55,10 +55,11 @@ export default class AudioManager {
       this.musicSound = scene.sound.getAll(key).find((sound) => sound.isPlaying)
         ?? scene.sound.add(key, { loop: true, volume: this.musicVolume });
     }
-    if (this.musicSound.isPlaying) return true;
     this.musicSound.setLoop(true);
+    this.musicSound.setRate(this.config.musicRate ?? 1);
     this.musicSound.setVolume(this.musicVolume);
     this.musicSound.setMute(this.muted || this.musicMuted);
+    if (this.musicSound.isPlaying) return true;
     return this.musicSound.play();
   }
 

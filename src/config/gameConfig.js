@@ -152,6 +152,7 @@ export const EXTRA_LIFE_CONFIG = {
 export const AUDIO_CONFIG = {
   musicKey: 'jinglebells',
   musicVolume: 0.25,
+  musicRate: 0.9,
   sfxVolume: 0.7,
   muted: false,
   giftReleasedEventName: GIFT_CONFIG.releaseEventName,
