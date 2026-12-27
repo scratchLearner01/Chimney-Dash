@@ -43,6 +43,7 @@ export default class Bird extends Phaser.GameObjects.Container {
       graphic.fillCircle(variant.width * 0.3, -variant.height * 0.23, 1);
       graphic.fillStyle(colors.crest, 1);
       graphic.fillTriangle(variant.width * 0.18, -variant.height * 0.38, variant.width * 0.34, -variant.height * 0.52, variant.width * 0.32, -variant.height * 0.27);
+      this.drawChristmasOutfit(graphic, variant, variant.width * 0.27, -variant.height * 0.2, 0x36845a);
       return;
     }
 
@@ -67,6 +68,7 @@ export default class Bird extends Phaser.GameObjects.Container {
       graphic.fillCircle(variant.width * 0.31, -variant.height * 0.19, 2);
       graphic.fillStyle(0x101827, 1);
       graphic.fillCircle(variant.width * 0.32, -variant.height * 0.19, 1);
+      this.drawChristmasOutfit(graphic, variant, variant.width * 0.29, -variant.height * 0.16, 0xd9414b);
       return;
     }
 
@@ -84,5 +86,37 @@ export default class Bird extends Phaser.GameObjects.Container {
     graphic.fillCircle(variant.width * 0.11, -variant.height * 0.18, 2);
     graphic.fillStyle(0xf0b84e, 1);
     graphic.fillTriangle(-5, -variant.height * 0.03, 5, -variant.height * 0.03, 0, variant.height * 0.1);
+    this.drawChristmasOutfit(graphic, variant, 0, -variant.height * 0.18, 0x3a9164);
+  }
+
+  drawChristmasOutfit(graphic, variant, headX, headY, scarfColor) {
+    const capBaseY = headY - variant.height * 0.19;
+    graphic.fillStyle(0xfff4dc, 1);
+    graphic.fillRoundedRect(headX - 8, capBaseY - 1, 16, 4, 2);
+    graphic.fillStyle(0xc93442, 1);
+    graphic.fillPoints([
+      { x: headX - 7, y: capBaseY - 1 },
+      { x: headX + 7, y: capBaseY - 1 },
+      { x: headX + 4, y: capBaseY - 6 },
+      { x: headX + 1, y: capBaseY - 9 },
+      { x: headX - 3, y: capBaseY - 7 },
+    ], true);
+    graphic.fillStyle(0xffffff, 1);
+    graphic.fillCircle(headX + 2, capBaseY - 8, 2.4);
+
+    const scarfY = headY + variant.height * 0.29;
+    graphic.lineStyle(5, scarfColor, 1);
+    graphic.lineBetween(headX - 6, scarfY, headX + 5, scarfY + 1);
+    graphic.lineStyle(1.5, 0xffe6ae, 0.95);
+    graphic.lineBetween(headX - 4, scarfY - 2, headX + 4, scarfY - 1);
+    graphic.fillStyle(scarfColor, 1);
+    graphic.fillPoints([
+      { x: headX + 3, y: scarfY + 1 },
+      { x: headX + 8, y: scarfY + 2 },
+      { x: headX + 7, y: scarfY + 8 },
+      { x: headX + 4, y: scarfY + 6 },
+    ], true);
+    graphic.fillStyle(0xffd46a, 1);
+    graphic.fillCircle(headX - 1, scarfY + 1, 1.7);
   }
 }
