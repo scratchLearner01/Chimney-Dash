@@ -1,6 +1,6 @@
 ﻿# Game concept
 
-Santa's Chimney Rush is an endless 2D Christmas flying arcade game. Santa controls vertical movement while flying through a magical, illustrated Christmas night.
+Chimney Dash is an endless 2D Christmas flying arcade game. Santa controls vertical movement while flying through a magical, illustrated Christmas night.
 
 Gifts are independently released projectiles. Chimneys are delivery targets, not obstacles; successful deliveries increase the score. Physical obstacles can collide with Santa. Difficulty gradually increases over time.
 

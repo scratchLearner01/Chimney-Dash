@@ -9,7 +9,10 @@ export default class TouchControls {
     this.scene = scene;
     this.onMovement = onMovement;
     this.onGift = onGift;
-    this.enabled = scene.sys.game.device.input.touch;
+    const browserHasTouch = typeof navigator !== 'undefined' && navigator.maxTouchPoints > 0;
+    const hasCoarsePointer = typeof window !== 'undefined'
+      && window.matchMedia?.('(pointer: coarse)').matches;
+    this.enabled = scene.sys.game.device.input.touch || browserHasTouch || hasCoarsePointer;
     this.held = { up: false, down: false };
     this.container = scene.add.container(0, 0)
       .setScrollFactor(0)

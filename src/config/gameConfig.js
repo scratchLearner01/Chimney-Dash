@@ -3,6 +3,7 @@
 export const GAME_CONFIG = {
   type: Phaser.CANVAS,
   parent: 'game',
+  canvasStyle: 'touch-action: none; user-select: none; -webkit-user-select: none;',
   width: 1280,
   height: 720,
   backgroundColor: '#171923',
@@ -11,6 +12,10 @@ export const GAME_CONFIG = {
     autoCenter: Phaser.Scale.CENTER_BOTH,
     width: 1280,
     height: 720,
+  },
+  input: {
+    activePointers: 3,
+    touch: { capture: true },
   },
   physics: {
     default: 'arcade',

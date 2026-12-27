@@ -98,7 +98,7 @@ export default class GameOverlay {
 
   renderStart(centerX, centerY) {
     this.container.add([
-      this.makeText(centerX, centerY - 112, "SANTA'S CHIMNEY DASH", 34, '#fff0c6'),
+      this.makeText(centerX, centerY - 112, 'CHIMNEY DASH', 34, '#fff0c6'),
       this.makeText(centerX, centerY - 70, 'A Christmas night delivery run', 18, '#b9ccda'),
       this.makeText(centerX, centerY - 21, 'Move with Arrow Keys or W / S', 16, '#e8f1f7'),
       this.makeText(centerX, centerY + 8, 'Drop gifts with Space or X', 16, '#e8f1f7'),
