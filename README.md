@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🎅 Chimney Dash
 
 **A Christmas delivery adventure!**
@@ -174,3 +175,34 @@ If you find an issue or have an idea, feel free to open an issue or submit a pul
 ## 📄 License
 
 See the repository's `LICENSE` file for applicable project and third-party asset licensing information.
+=======
+﻿# Santa's Chimney Rush
+
+A small Phaser 3 game project powered by Vite.
+
+## Requirements
+
+- Node.js 20.19+ or 22.12+
+- npm
+
+## Install
+
+```sh
+npm install
+```
+
+## Run locally
+
+```sh
+npm run dev
+```
+
+Open the local URL printed by Vite. The game canvas scales to fit the available space and resizes with the browser window.
+
+## Production build
+
+```sh
+npm run build
+npm run preview
+```
+>>>>>>> fc050c5 (Initial commit: Chimney Dash game)

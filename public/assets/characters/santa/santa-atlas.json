@@ -1,0 +1,503 @@
+{
+    "frames":  {
+                   "r0c0":  {
+                                "trimmed":  false,
+                                "spriteSourceSize":  {
+                                                         "y":  0,
+                                                         "w":  272,
+                                                         "h":  242,
+                                                         "x":  0
+                                                     },
+                                "sourceSize":  {
+                                                   "h":  242,
+                                                   "w":  272
+                                               },
+                                "rotated":  false,
+                                "frame":  {
+                                              "y":  0,
+                                              "w":  272,
+                                              "h":  242,
+                                              "x":  0
+                                          }
+                            },
+                   "r0c1":  {
+                                "trimmed":  false,
+                                "spriteSourceSize":  {
+                                                         "y":  0,
+                                                         "w":  272,
+                                                         "h":  242,
+                                                         "x":  0
+                                                     },
+                                "sourceSize":  {
+                                                   "h":  242,
+                                                   "w":  272
+                                               },
+                                "rotated":  false,
+                                "frame":  {
+                                              "y":  0,
+                                              "w":  272,
+                                              "h":  242,
+                                              "x":  272
+                                          }
+                            },
+                   "r0c2":  {
+                                "trimmed":  false,
+                                "spriteSourceSize":  {
+                                                         "y":  0,
+                                                         "w":  272,
+                                                         "h":  242,
+                                                         "x":  0
+                                                     },
+                                "sourceSize":  {
+                                                   "h":  242,
+                                                   "w":  272
+                                               },
+                                "rotated":  false,
+                                "frame":  {
+                                              "y":  0,
+                                              "w":  272,
+                                              "h":  242,
+                                              "x":  544
+                                          }
+                            },
+                   "r0c3":  {
+                                "trimmed":  false,
+                                "spriteSourceSize":  {
+                                                         "y":  0,
+                                                         "w":  272,
+                                                         "h":  242,
+                                                         "x":  0
+                                                     },
+                                "sourceSize":  {
+                                                   "h":  242,
+                                                   "w":  272
+                                               },
+                                "rotated":  false,
+                                "frame":  {
+                                              "y":  0,
+                                              "w":  272,
+                                              "h":  242,
+                                              "x":  816
+                                          }
+                            },
+                   "r0c4":  {
+                                "trimmed":  false,
+                                "spriteSourceSize":  {
+                                                         "y":  0,
+                                                         "w":  272,
+                                                         "h":  242,
+                                                         "x":  0
+                                                     },
+                                "sourceSize":  {
+                                                   "h":  242,
+                                                   "w":  272
+                                               },
+                                "rotated":  false,
+                                "frame":  {
+                                              "y":  0,
+                                              "w":  272,
+                                              "h":  242,
+                                              "x":  1088
+                                          }
+                            },
+                   "r0c5":  {
+                                "trimmed":  false,
+                                "spriteSourceSize":  {
+                                                         "y":  0,
+                                                         "w":  272,
+                                                         "h":  242,
+                                                         "x":  0
+                                                     },
+                                "sourceSize":  {
+                                                   "h":  242,
+                                                   "w":  272
+                                               },
+                                "rotated":  false,
+                                "frame":  {
+                                              "y":  0,
+                                              "w":  272,
+                                              "h":  242,
+                                              "x":  1360
+                                          }
+                            },
+                   "r0c6":  {
+                                "trimmed":  false,
+                                "spriteSourceSize":  {
+                                                         "y":  0,
+                                                         "w":  272,
+                                                         "h":  242,
+                                                         "x":  0
+                                                     },
+                                "sourceSize":  {
+                                                   "h":  242,
+                                                   "w":  272
+                                               },
+                                "rotated":  false,
+                                "frame":  {
+                                              "y":  0,
+                                              "w":  272,
+                                              "h":  242,
+                                              "x":  1632
+                                          }
+                            },
+                   "r0c7":  {
+                                "trimmed":  false,
+                                "spriteSourceSize":  {
+                                                         "y":  0,
+                                                         "w":  272,
+                                                         "h":  242,
+                                                         "x":  0
+                                                     },
+                                "sourceSize":  {
+                                                   "h":  242,
+                                                   "w":  272
+                                               },
+                                "rotated":  false,
+                                "frame":  {
+                                              "y":  0,
+                                              "w":  272,
+                                              "h":  242,
+                                              "x":  1904
+                                          }
+                            },
+                   "r1c0":  {
+                                "trimmed":  false,
+                                "spriteSourceSize":  {
+                                                         "y":  0,
+                                                         "w":  272,
+                                                         "h":  242,
+                                                         "x":  0
+                                                     },
+                                "sourceSize":  {
+                                                   "h":  242,
+                                                   "w":  272
+                                               },
+                                "rotated":  false,
+                                "frame":  {
+                                              "y":  242,
+                                              "w":  272,
+                                              "h":  242,
+                                              "x":  0
+                                          }
+                            },
+                   "r1c1":  {
+                                "trimmed":  false,
+                                "spriteSourceSize":  {
+                                                         "y":  0,
+                                                         "w":  272,
+                                                         "h":  242,
+                                                         "x":  0
+                                                     },
+                                "sourceSize":  {
+                                                   "h":  242,
+                                                   "w":  272
+                                               },
+                                "rotated":  false,
+                                "frame":  {
+                                              "y":  242,
+                                              "w":  272,
+                                              "h":  242,
+                                              "x":  272
+                                          }
+                            },
+                   "r1c2":  {
+                                "trimmed":  false,
+                                "spriteSourceSize":  {
+                                                         "y":  0,
+                                                         "w":  272,
+                                                         "h":  242,
+                                                         "x":  0
+                                                     },
+                                "sourceSize":  {
+                                                   "h":  242,
+                                                   "w":  272
+                                               },
+                                "rotated":  false,
+                                "frame":  {
+                                              "y":  242,
+                                              "w":  272,
+                                              "h":  242,
+                                              "x":  544
+                                          }
+                            },
+                   "r1c3":  {
+                                "trimmed":  false,
+                                "spriteSourceSize":  {
+                                                         "y":  0,
+                                                         "w":  272,
+                                                         "h":  242,
+                                                         "x":  0
+                                                     },
+                                "sourceSize":  {
+                                                   "h":  242,
+                                                   "w":  272
+                                               },
+                                "rotated":  false,
+                                "frame":  {
+                                              "y":  242,
+                                              "w":  272,
+                                              "h":  242,
+                                              "x":  816
+                                          }
+                            },
+                   "r1c4":  {
+                                "trimmed":  false,
+                                "spriteSourceSize":  {
+                                                         "y":  0,
+                                                         "w":  272,
+                                                         "h":  242,
+                                                         "x":  0
+                                                     },
+                                "sourceSize":  {
+                                                   "h":  242,
+                                                   "w":  272
+                                               },
+                                "rotated":  false,
+                                "frame":  {
+                                              "y":  242,
+                                              "w":  272,
+                                              "h":  242,
+                                              "x":  1088
+                                          }
+                            },
+                   "r1c5":  {
+                                "trimmed":  false,
+                                "spriteSourceSize":  {
+                                                         "y":  0,
+                                                         "w":  272,
+                                                         "h":  242,
+                                                         "x":  0
+                                                     },
+                                "sourceSize":  {
+                                                   "h":  242,
+                                                   "w":  272
+                                               },
+                                "rotated":  false,
+                                "frame":  {
+                                              "y":  242,
+                                              "w":  272,
+                                              "h":  242,
+                                              "x":  1360
+                                          }
+                            },
+                   "r1c6":  {
+                                "trimmed":  false,
+                                "spriteSourceSize":  {
+                                                         "y":  0,
+                                                         "w":  272,
+                                                         "h":  242,
+                                                         "x":  0
+                                                     },
+                                "sourceSize":  {
+                                                   "h":  242,
+                                                   "w":  272
+                                               },
+                                "rotated":  false,
+                                "frame":  {
+                                              "y":  242,
+                                              "w":  272,
+                                              "h":  242,
+                                              "x":  1632
+                                          }
+                            },
+                   "r1c7":  {
+                                "trimmed":  false,
+                                "spriteSourceSize":  {
+                                                         "y":  0,
+                                                         "w":  272,
+                                                         "h":  242,
+                                                         "x":  0
+                                                     },
+                                "sourceSize":  {
+                                                   "h":  242,
+                                                   "w":  272
+                                               },
+                                "rotated":  false,
+                                "frame":  {
+                                              "y":  242,
+                                              "w":  272,
+                                              "h":  242,
+                                              "x":  1904
+                                          }
+                            },
+                   "r2c0":  {
+                                "trimmed":  false,
+                                "spriteSourceSize":  {
+                                                         "y":  0,
+                                                         "w":  272,
+                                                         "h":  242,
+                                                         "x":  0
+                                                     },
+                                "sourceSize":  {
+                                                   "h":  242,
+                                                   "w":  272
+                                               },
+                                "rotated":  false,
+                                "frame":  {
+                                              "y":  484,
+                                              "w":  272,
+                                              "h":  242,
+                                              "x":  0
+                                          }
+                            },
+                   "r2c1":  {
+                                "trimmed":  false,
+                                "spriteSourceSize":  {
+                                                         "y":  0,
+                                                         "w":  272,
+                                                         "h":  242,
+                                                         "x":  0
+                                                     },
+                                "sourceSize":  {
+                                                   "h":  242,
+                                                   "w":  272
+                                               },
+                                "rotated":  false,
+                                "frame":  {
+                                              "y":  484,
+                                              "w":  272,
+                                              "h":  242,
+                                              "x":  272
+                                          }
+                            },
+                   "r2c2":  {
+                                "trimmed":  false,
+                                "spriteSourceSize":  {
+                                                         "y":  0,
+                                                         "w":  272,
+                                                         "h":  242,
+                                                         "x":  0
+                                                     },
+                                "sourceSize":  {
+                                                   "h":  242,
+                                                   "w":  272
+                                               },
+                                "rotated":  false,
+                                "frame":  {
+                                              "y":  484,
+                                              "w":  272,
+                                              "h":  242,
+                                              "x":  544
+                                          }
+                            },
+                   "r2c3":  {
+                                "trimmed":  false,
+                                "spriteSourceSize":  {
+                                                         "y":  0,
+                                                         "w":  272,
+                                                         "h":  242,
+                                                         "x":  0
+                                                     },
+                                "sourceSize":  {
+                                                   "h":  242,
+                                                   "w":  272
+                                               },
+                                "rotated":  false,
+                                "frame":  {
+                                              "y":  484,
+                                              "w":  272,
+                                              "h":  242,
+                                              "x":  816
+                                          }
+                            },
+                   "r2c4":  {
+                                "trimmed":  false,
+                                "spriteSourceSize":  {
+                                                         "y":  0,
+                                                         "w":  272,
+                                                         "h":  242,
+                                                         "x":  0
+                                                     },
+                                "sourceSize":  {
+                                                   "h":  242,
+                                                   "w":  272
+                                               },
+                                "rotated":  false,
+                                "frame":  {
+                                              "y":  484,
+                                              "w":  272,
+                                              "h":  242,
+                                              "x":  1088
+                                          }
+                            },
+                   "r2c5":  {
+                                "trimmed":  false,
+                                "spriteSourceSize":  {
+                                                         "y":  0,
+                                                         "w":  272,
+                                                         "h":  242,
+                                                         "x":  0
+                                                     },
+                                "sourceSize":  {
+                                                   "h":  242,
+                                                   "w":  272
+                                               },
+                                "rotated":  false,
+                                "frame":  {
+                                              "y":  484,
+                                              "w":  272,
+                                              "h":  242,
+                                              "x":  1360
+                                          }
+                            },
+                   "r2c6":  {
+                                "trimmed":  false,
+                                "spriteSourceSize":  {
+                                                         "y":  0,
+                                                         "w":  272,
+                                                         "h":  242,
+                                                         "x":  0
+                                                     },
+                                "sourceSize":  {
+                                                   "h":  242,
+                                                   "w":  272
+                                               },
+                                "rotated":  false,
+                                "frame":  {
+                                              "y":  484,
+                                              "w":  272,
+                                              "h":  242,
+                                              "x":  1632
+                                          }
+                            },
+                   "r2c7":  {
+                                "trimmed":  false,
+                                "spriteSourceSize":  {
+                                                         "y":  0,
+                                                         "w":  272,
+                                                         "h":  242,
+                                                         "x":  0
+                                                     },
+                                "sourceSize":  {
+                                                   "h":  242,
+                                                   "w":  272
+                                               },
+                                "rotated":  false,
+                                "frame":  {
+                                              "y":  484,
+                                              "w":  272,
+                                              "h":  242,
+                                              "x":  1904
+                                          }
+                            }
+               },
+    "meta":  {
+                 "size":  {
+                              "h":  726,
+                              "w":  2176
+                          },
+                 "grid":  {
+                              "sourceHeight":  724,
+                              "rows":  3,
+                              "columns":  8,
+                              "sourceWidth":  2172
+                          },
+                 "image":  "santa-atlas.png",
+                 "frameSize":  {
+                                   "h":  242,
+                                   "w":  272
+                               },
+                 "scale":  "1",
+                 "format":  "RGBA8888"
+             }
+}

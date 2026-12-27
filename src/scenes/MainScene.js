@@ -1,0 +1,146 @@
+﻿import Phaser from 'phaser';
+import {
+  BACKGROUND_COLOR,
+  ANTI_SKIP_CONFIG,
+  BIRD_CONFIG,
+  CHRISTMAS_STAR_CONFIG,
+  DELIVERY_CONFIG,
+  ENVIRONMENT_CONFIG,
+  EXTRA_LIFE_CONFIG,
+  GIFT_CONFIG,
+  HOUSE_CONFIG,
+  MISS_CONFIG,
+  ROOFTOP_CONFIG,
+  SCORING_CONFIG,
+  SCROLL_SPEED_CONFIG,
+} from '../config/gameConfig.js';
+import ScrollingEnvironment from '../environment/ScrollingEnvironment.js';
+import GiftDeliveryDetector from '../gifts/GiftDeliveryDetector.js';
+import GiftLauncher from '../gifts/GiftLauncher.js';
+import GiftMissTracker from '../gifts/GiftMissTracker.js';
+import HouseSpawner from '../world/HouseSpawner.js';
+import RooftopLandingSystem from '../world/RooftopLandingSystem.js';
+import Santa from '../players/Santa.js';
+import ScoringSystem from '../scoring/ScoringSystem.js';
+import HUD from '../ui/HUD.js';
+import BirdSpawner from '../obstacles/BirdSpawner.js';
+import BirdCollisionSystem from '../systems/BirdCollisionSystem.js';
+import ExtraLifeSystem from '../systems/ExtraLifeSystem.js';
+import ChristmasStarSpawner from '../collectibles/ChristmasStarSpawner.js';
+import StarCollectionSystem from '../systems/StarCollectionSystem.js';
+import HouseSkipTracker from '../systems/HouseSkipTracker.js';
+import { ASSET_BASE_PATH, ASSET_FILES } from '../config/assetManifest.js';
+
+export default class MainScene extends Phaser.Scene {
+  constructor() {
+    super('MainScene');
+  }
+
+  init() {
+    // Scene initialization hook.
+  }
+
+  preload() {
+    for (const [key, filename] of Object.entries(ASSET_FILES)) {
+      this.load.image(key, ASSET_BASE_PATH + filename);
+    }
+  }
+
+  create() {
+    this.gameOver = false;
+    this.cameras.main.setBackgroundColor(BACKGROUND_COLOR);
+    this.environment = new ScrollingEnvironment(this, ENVIRONMENT_CONFIG);
+    this.houseSpawner = new HouseSpawner(this, HOUSE_CONFIG);
+    this.santa = new Santa(this, {
+      x: 220,
+      y: this.cameras.main.centerY,
+      movementSpeed: 360,
+    });
+    this.giftLauncher = new GiftLauncher(this, this.santa, this.environment, GIFT_CONFIG);
+    this.deliveryDetector = new GiftDeliveryDetector(this, DELIVERY_CONFIG);
+    this.giftMissTracker = new GiftMissTracker(this, MISS_CONFIG);
+    this.houseSkipTracker = new HouseSkipTracker(
+      this,
+      this.santa,
+      this.giftMissTracker,
+      ANTI_SKIP_CONFIG,
+    );
+    this.extraLifeSystem = new ExtraLifeSystem(this, this.giftMissTracker, EXTRA_LIFE_CONFIG);
+    this.christmasStarSpawner = new ChristmasStarSpawner(this, CHRISTMAS_STAR_CONFIG);
+    this.starCollectionSystem = new StarCollectionSystem(
+      this,
+      this.santa,
+      this.christmasStarSpawner,
+      { eventName: CHRISTMAS_STAR_CONFIG.collectedEventName },
+    );
+    this.rooftopLandingSystem = new RooftopLandingSystem(this, ROOFTOP_CONFIG);
+    this.scoringSystem = new ScoringSystem(this, SCORING_CONFIG);
+    this.hud = new HUD(this, {
+      missTracker: this.giftMissTracker,
+      scoreEventName: SCORING_CONFIG.scoreEventName,
+      comboEventName: SCORING_CONFIG.comboEventName,
+      missEventName: MISS_CONFIG.eventName,
+      extraLifeEventName: EXTRA_LIFE_CONFIG.updatedEventName,
+      score: this.scoringSystem.score,
+      multiplier: this.scoringSystem.multiplier,
+      storedLives: this.extraLifeSystem.storedLives,
+      maxStoredLives: EXTRA_LIFE_CONFIG.maxStoredLives,
+    });
+    this.birdSpawner = new BirdSpawner(this, BIRD_CONFIG);
+    this.birdCollisionSystem = new BirdCollisionSystem(
+      this,
+      this.santa,
+      this.birdSpawner,
+      BIRD_CONFIG,
+    );
+    this.events.once(MISS_CONFIG.gameOverEventName, this.handleGameOver, this);
+    this.events.on(SCORING_CONFIG.scoreEventName, this.updateScrollSpeedFromScore, this);
+    this.events.on(Phaser.Scenes.Events.POST_UPDATE, this.resolveGiftOutcomes, this);
+  }
+
+  update(time, delta) {
+    if (this.gameOver) return;
+    this.environment.update(time, delta);
+    this.houseSpawner.update(time, delta, this.environment.scrollSpeed);
+    this.houseSkipTracker.update([
+      ...this.houseSpawner.houses,
+      ...this.houseSpawner.removedHouses,
+    ], time);
+    this.santa.update(time, delta);
+    this.giftLauncher.update(time);
+    this.christmasStarSpawner.update(time, delta, this.environment.scrollSpeed);
+    this.starCollectionSystem.update();
+    this.birdSpawner.update(time, delta);
+    this.birdCollisionSystem.check();
+  }
+
+  resolveGiftOutcomes(time, delta) {
+    if (this.gameOver) return;
+    this.deliveryDetector.update(this.giftLauncher.gifts, this.houseSpawner.houses, time);
+    this.rooftopLandingSystem.update(
+      this.giftLauncher.gifts,
+      this.houseSpawner.houses,
+      this.giftMissTracker,
+      time,
+      delta,
+    );
+    this.giftMissTracker.update(this.giftLauncher.gifts, time);
+  }
+
+  handleGameOver(gameOver) {
+    if (this.gameOver) return;
+    this.gameOver = true;
+    this.gameOverData = gameOver;
+    this.scene.pause();
+  }
+
+  updateScrollSpeedFromScore(update) {
+    const score = Math.max(0, update?.score ?? 0);
+    const scoreSteps = Math.floor(score / SCROLL_SPEED_CONFIG.scoreStep);
+    const speed = Math.min(
+      SCROLL_SPEED_CONFIG.maxSpeed,
+      SCROLL_SPEED_CONFIG.initialSpeed + scoreSteps * SCROLL_SPEED_CONFIG.speedPerScoreStep,
+    );
+    this.environment.setScrollSpeed(speed);
+  }
+}
