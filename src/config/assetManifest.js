@@ -16,3 +16,13 @@ export const ASSET_FILES = {
 };
 
 export const ASSET_BASE_PATH = 'assets/art/';
+
+export const AUDIO_FILES = {
+  plingeling: 'plingeling.ogg',
+  poof: 'poof.ogg',
+  splat: 'splat.ogg',
+  test: 'test.ogg',
+  whistle: 'whistle.ogg',
+};
+
+export const AUDIO_BASE_PATH = 'assets/audio/';

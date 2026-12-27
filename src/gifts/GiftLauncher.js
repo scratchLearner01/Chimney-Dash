@@ -40,6 +40,7 @@ export default class GiftLauncher {
       { ...this.config, velocityX: giftScreenVelocityX },
     );
     this.gifts.add(gift);
+    this.scene.events.emit(this.config.releaseEventName ?? 'gift-released', { gift });
     return gift;
   }
 

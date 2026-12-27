@@ -2,6 +2,7 @@
 import {
   BACKGROUND_COLOR,
   ANTI_SKIP_CONFIG,
+  AUDIO_CONFIG,
   BIRD_CONFIG,
   CHRISTMAS_STAR_CONFIG,
   DELIVERY_CONFIG,
@@ -29,7 +30,13 @@ import ExtraLifeSystem from '../systems/ExtraLifeSystem.js';
 import ChristmasStarSpawner from '../collectibles/ChristmasStarSpawner.js';
 import StarCollectionSystem from '../systems/StarCollectionSystem.js';
 import HouseSkipTracker from '../systems/HouseSkipTracker.js';
-import { ASSET_BASE_PATH, ASSET_FILES } from '../config/assetManifest.js';
+import {
+  ASSET_BASE_PATH,
+  ASSET_FILES,
+  AUDIO_BASE_PATH,
+  AUDIO_FILES,
+} from '../config/assetManifest.js';
+import AudioManager from '../audio/AudioManager.js';
 
 export default class MainScene extends Phaser.Scene {
   constructor() {
@@ -44,10 +51,18 @@ export default class MainScene extends Phaser.Scene {
     for (const [key, filename] of Object.entries(ASSET_FILES)) {
       this.load.image(key, ASSET_BASE_PATH + filename);
     }
+    for (const [key, filename] of Object.entries(AUDIO_FILES)) {
+      this.load.audio(key, AUDIO_BASE_PATH + filename);
+    }
   }
 
   create() {
     this.gameOver = false;
+    if (!this.game.audioManager) {
+      this.game.audioManager = new AudioManager(this, AUDIO_CONFIG);
+    }
+    this.audioManager = this.game.audioManager;
+    this.audioManager.attachScene(this);
     this.cameras.main.setBackgroundColor(BACKGROUND_COLOR);
     this.environment = new ScrollingEnvironment(this, ENVIRONMENT_CONFIG);
     this.houseSpawner = new HouseSpawner(this, HOUSE_CONFIG);

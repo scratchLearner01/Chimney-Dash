@@ -65,6 +65,7 @@ export const GIFT_CONFIG = {
   cooldownMs: 350,
   spawnOffsetX: -70,
   spawnOffsetY: -14,
+  releaseEventName: 'gift-released',
 };
 export const DELIVERY_CONFIG = {
   eventName: 'gift-delivered',
@@ -147,6 +148,29 @@ export const EXTRA_LIFE_CONFIG = {
   collectedEventName: CHRISTMAS_STAR_CONFIG.collectedEventName,
   updatedEventName: 'extra-life-updated',
   missCountedEventName: MISS_CONFIG.countedEventName,
+};
+export const AUDIO_CONFIG = {
+  // The supplied .mod file is actually an XM tracker module and needs conversion
+  // before browser playback. Keep music optional so it cannot break preload.
+  musicKey: null,
+  musicVolume: 0.25,
+  sfxVolume: 0.7,
+  muted: false,
+  giftReleasedEventName: GIFT_CONFIG.releaseEventName,
+  giftDeliveredEventName: DELIVERY_CONFIG.eventName,
+  giftMissedEventName: MISS_CONFIG.eventName,
+  starCollectedEventName: CHRISTMAS_STAR_CONFIG.collectedEventName,
+  gameOverEventName: MISS_CONFIG.gameOverEventName,
+  giftFlightSoundKey: 'test',
+  deliverySoundKey: 'plingeling',
+  roofLandingSoundKey: 'poof',
+  birdCollisionSoundKey: 'splat',
+  giftFlightVolume: 0.18,
+  deliveryVolume: 0.5,
+  starVolume: 0.4,
+  starDetune: 150,
+  roofLandingVolume: 0.24,
+  birdCollisionVolume: 0.62,
 };
 export const ANTI_SKIP_CONFIG = {
   housesPerMiss: 2,
