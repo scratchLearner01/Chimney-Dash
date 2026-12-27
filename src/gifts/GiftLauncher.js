@@ -20,10 +20,14 @@ export default class GiftLauncher {
   update(time) {
     const spacePressed = Phaser.Input.Keyboard.JustDown(this.keys.space);
     const xPressed = Phaser.Input.Keyboard.JustDown(this.keys.x);
-    if ((spacePressed || xPressed) && time >= this.nextReleaseTime) {
-      const accepted = this.santa.requestGiftRelease(() => this.releaseGift());
-      if (accepted) this.nextReleaseTime = time + this.config.cooldownMs;
-    }
+    if (spacePressed || xPressed) this.requestRelease(time);
+  }
+
+  requestRelease(time = this.scene.time.now) {
+    if (time < this.nextReleaseTime) return false;
+    const accepted = this.santa.requestGiftRelease(() => this.releaseGift());
+    if (accepted) this.nextReleaseTime = time + this.config.cooldownMs;
+    return accepted;
   }
 
   releaseGift() {

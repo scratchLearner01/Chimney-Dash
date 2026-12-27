@@ -13,6 +13,8 @@ export default class Santa extends Phaser.GameObjects.Container {
     super(scene, x, y);
 
     this.movementSpeed = movementSpeed;
+    this.touchUp = false;
+    this.touchDown = false;
     this.horizontalVelocityX = 0;
     this.giftActionActive = false;
     this.giftReleaseCallback = null;
@@ -95,9 +97,14 @@ export default class Santa extends Phaser.GameObjects.Container {
     ));
   }
 
+  setTouchMovement({ up = false, down = false } = {}) {
+    this.touchUp = Boolean(up);
+    this.touchDown = Boolean(down);
+  }
+
   update(_time, delta) {
-    const movingUp = this.keys.up.isDown || this.keys.w.isDown;
-    const movingDown = this.keys.down.isDown || this.keys.s.isDown;
+    const movingUp = this.keys.up.isDown || this.keys.w.isDown || this.touchUp;
+    const movingDown = this.keys.down.isDown || this.keys.s.isDown || this.touchDown;
     const direction = Number(movingDown) - Number(movingUp);
 
     if (direction !== 0) {

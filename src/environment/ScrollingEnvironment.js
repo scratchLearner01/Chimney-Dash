@@ -4,6 +4,7 @@ const TILE_TEXTURE_KEY = 'environment-sky-tile';
 const TILE_WIDTH = 640;
 const SKY_COLOR = 0x172033;
 const SNOWFLAKE_COUNT = 38;
+const SNOWBALL_COUNT = 28;
 
 export default class ScrollingEnvironment {
   constructor(scene, { scrollSpeed = 180 } = {}) {
@@ -21,6 +22,7 @@ export default class ScrollingEnvironment {
       .setScrollFactor(0)
       .setDepth(-10);
     this.snowflakes = Array.from({ length: SNOWFLAKE_COUNT }, () => this.createSnowflake());
+    this.snowballs = Array.from({ length: SNOWBALL_COUNT }, () => this.createSnowball());
 
     scene.scale.on(Phaser.Scale.Events.RESIZE, this.resize, this);
     scene.events.once(Phaser.Scenes.Events.SHUTDOWN, this.destroy, this);
@@ -38,6 +40,20 @@ export default class ScrollingEnvironment {
       .setDepth(-5)
       .setData('fallSpeed', Phaser.Math.FloatBetween(24, 52))
       .setData('driftSpeed', Phaser.Math.FloatBetween(5, 16));
+  }
+
+  createSnowball(y = Phaser.Math.Between(0, this.viewportHeight)) {
+    const radius = Phaser.Math.FloatBetween(1.5, 3.2);
+    return this.scene.add.circle(
+      Phaser.Math.Between(0, this.viewportWidth),
+      y,
+      radius,
+      0xeaf5ff,
+      Phaser.Math.FloatBetween(0.32, 0.7),
+    )
+      .setDepth(-6)
+      .setData('fallSpeed', Phaser.Math.FloatBetween(34, 72))
+      .setData('driftSpeed', Phaser.Math.FloatBetween(3, 11));
   }
 
   createTileTexture() {
@@ -75,6 +91,15 @@ export default class ScrollingEnvironment {
       }
       if (flake.x < -flake.displayWidth) flake.x = this.viewportWidth + flake.displayWidth;
     }
+    for (const snowball of this.snowballs) {
+      snowball.x -= (this.scrollSpeed * 0.05 + snowball.getData('driftSpeed')) * seconds;
+      snowball.y += snowball.getData('fallSpeed') * seconds;
+      if (snowball.y > this.viewportHeight + snowball.radius) {
+        snowball.y = -snowball.radius;
+        snowball.x = Phaser.Math.Between(0, this.viewportWidth);
+      }
+      if (snowball.x < -snowball.radius) snowball.x = this.viewportWidth + snowball.radius;
+    }
   }
 
   setScrollSpeed(speed) {
@@ -93,5 +118,7 @@ export default class ScrollingEnvironment {
     this.scene.scale.off(Phaser.Scale.Events.RESIZE, this.resize, this);
     this.snowflakes.forEach((flake) => flake.destroy());
     this.snowflakes = [];
+    this.snowballs.forEach((snowball) => snowball.destroy());
+    this.snowballs = [];
   }
 }

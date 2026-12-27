@@ -32,6 +32,7 @@ import StarCollectionSystem from '../systems/StarCollectionSystem.js';
 import HouseSkipTracker from '../systems/HouseSkipTracker.js';
 import BuildingCollisionSystem from '../systems/BuildingCollisionSystem.js';
 import GameOverlay from '../ui/GameOverlay.js';
+import TouchControls from '../ui/TouchControls.js';
 import {
   ASSET_BASE_PATH,
   ASSET_FILES,
@@ -75,6 +76,12 @@ export default class MainScene extends Phaser.Scene {
       movementSpeed: 360,
     });
     this.giftLauncher = new GiftLauncher(this, this.santa, this.environment, GIFT_CONFIG);
+    this.touchControls = new TouchControls(this, {
+      onMovement: (movement) => this.santa.setTouchMovement(movement),
+      onGift: () => {
+        if (this.gameState === 'playing') this.giftLauncher.requestRelease(this.time.now);
+      },
+    });
     this.deliveryDetector = new GiftDeliveryDetector(this, DELIVERY_CONFIG);
     this.giftMissTracker = new GiftMissTracker(this, MISS_CONFIG);
     this.houseSkipTracker = new HouseSkipTracker(
@@ -183,6 +190,7 @@ export default class MainScene extends Phaser.Scene {
 
   handleGameOver(gameOver) {
     if (this.gameOver) return;
+    this.touchControls.releaseAll();
     this.gameOver = true;
     this.gameOverData = gameOver;
     this.gameState = 'game-over';
@@ -193,6 +201,7 @@ export default class MainScene extends Phaser.Scene {
   startRun() {
     if (this.gameState !== 'ready') return;
     this.gameState = 'playing';
+    this.touchControls.releaseAll();
     this.gameOverlay.hide();
     this.physics.world.resume();
   }
@@ -200,6 +209,7 @@ export default class MainScene extends Phaser.Scene {
   pauseRun() {
     if (this.gameState !== 'playing') return;
     this.gameState = 'paused';
+    this.touchControls.releaseAll();
     this.physics.world.pause();
     this.gameOverlay.showPause();
   }
@@ -207,6 +217,7 @@ export default class MainScene extends Phaser.Scene {
   resumeRun() {
     if (this.gameState !== 'paused') return;
     this.gameState = 'playing';
+    this.touchControls.releaseAll();
     this.gameOverlay.hide();
     this.physics.world.resume();
   }
