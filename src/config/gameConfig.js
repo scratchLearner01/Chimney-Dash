@@ -150,9 +150,7 @@ export const EXTRA_LIFE_CONFIG = {
   missCountedEventName: MISS_CONFIG.countedEventName,
 };
 export const AUDIO_CONFIG = {
-  // The supplied .mod file is actually an XM tracker module and needs conversion
-  // before browser playback. Keep music optional so it cannot break preload.
-  musicKey: null,
+  musicKey: 'jinglebells',
   musicVolume: 0.25,
   sfxVolume: 0.7,
   muted: false,

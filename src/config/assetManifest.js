@@ -18,6 +18,7 @@ export const ASSET_FILES = {
 export const ASSET_BASE_PATH = 'assets/art/';
 
 export const AUDIO_FILES = {
+  jinglebells: 'jinglebells.wav',
   plingeling: 'plingeling.ogg',
   poof: 'poof.ogg',
   splat: 'splat.ogg',
